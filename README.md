@@ -23,6 +23,15 @@ Ice Working Group (SUMup) dataset (Koenig & Montgomery, 2019).
 
 ## Running the analyses of Schneider et al. (2023)
 
+The manuscript scripts run from the source checkout with the required data
+files; they are not installed entry points. CI checks imports and rendering
+with packaged styles in a rolling Python 3.12 conda-forge environment, not
+reproduction of the historical analysis.
+
+The Taylor diagram uses the scores saved for the manuscript. For new comparisons,
+recompute correlation and spread on identical paired observations with consistent
+weights and a common reference per panel; report mean bias separately.
+
 ### 2. There are three main python scripts that reproduce figures in the manuscript
 	lnd_srf_for/$ python schneida_tools/verify_precip_era5.py
 	lnd_srf_for/$ python schneida_tools/analysis_era5.py

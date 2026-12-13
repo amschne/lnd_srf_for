@@ -258,28 +258,10 @@ class Analysis(object):
                                              vmin=-5, vmax=5,
                                              transform=ccrs.PlateCarree())
         
-        # Colorbar
         '''
-        fig = plt.gcf()
-        r'''
-        gswp3_cbar = fig.colorbar(gswp3_quad_mesh,
-                                    ax=axes[0:2], orientation='horizontal')
-        gswp3_cbar.set_label('Temperature ($^{\circ}$ C)')
-
-        '''    
         era5_cbar = fig.colorbar(era5_quad_mesh,
                                     ax=ax, orientation='vertical')
         era5_cbar.set_label(r'Temperature ($^{\circ}$ C)')
-        r'''    
-        
-        diffs_cbar = fig.colorbar(diffs_quad_mesh,
-                                  ax=axes[2], orientation='horizontal')
-        diffs_cbar.set_label('Difference (K)')
-
-        rel_cbar = fig.colorbar(rel_diffs_quad_mesh,
-                                  ax=axes[3], orientation='horizontal')
-        rel_cbar.set_label(r'Difference ($\%$)')
-        '''
         self.draw_elevation_contours(ax, levels_interval=elevation_levels)
         #self.gswp3_mean_t_rootgrp = gswp3_mean_t_rootgrp
         
@@ -463,15 +445,6 @@ class Analysis(object):
                             #labels=np.arange(cm_per_year_min, cm_per_year_max+1, 20))
         #era5_cbar.set_ticks(np.arange(cm_per_year_min, cm_per_year_max, 5), minor=True)
         #era5_cbar.set_label('precipitation rate (cm w.eq. yr$^{-1}$)')
-        r'''
-        diffs_cbar = fig.colorbar(diffs_quad_mesh,
-                            ax=axes[2], orientation='horizontal')
-        diffs_cbar.set_label('Difference (cm H$_2$O yr$^{-1}$)')
-
-        rel_cbar = fig.colorbar(rel_diffs_quad_mesh,
-                            ax=axes[3], orientation='horizontal')
-        rel_cbar.set_label(r'Difference ($\%$)')
-        '''
 
         self.draw_elevation_contours(ax, levels_interval=elevation_levels)
 

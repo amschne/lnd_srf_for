@@ -1,8 +1,8 @@
 name: lnd_srf_for
 channels:
   - conda-forge
-  - defaults
 dependencies:
+  - python=3.12
   - pytest
   - matplotlib
   - cartopy

@@ -19,7 +19,7 @@ jobs:
     env:
       MPLBACKEND: Agg
     steps:
-      # Git LFS data (~1.5 GB) is not fetched, so tests/ is not run here.
+      # The manuscript workflows require Git LFS data and are not run here.
       - uses: actions/checkout@v4
 
       - uses: mamba-org/setup-micromamba@v2
@@ -34,9 +34,20 @@ jobs:
       - name: Byte-compile sources
         run: python -m compileall -q schneida_tools tests
 
-      - name: Import package modules used by tests/
-        run: python -c "from schneida_tools import coordinate_space, gris_dem, ais_dem"
+      - name: Smoke-test installed package and styles outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import matplotlib.pyplot as plt
+          from schneida_tools import ais_dem, coordinate_space, gris_dem
 
-      - name: Import the README analysis scripts
+          with plt.style.context("schneida_tools.agu_quarter"):
+              fig, ax = plt.subplots()
+              ax.plot([0, 1], [0, 1])
+              fig.canvas.draw()
+              plt.close(fig)
+          PY
+
+      - name: Import manuscript scripts from the source directory
         working-directory: schneida_tools
         run: python -c "import verify_precip_era5, analysis_era5, taylor"
