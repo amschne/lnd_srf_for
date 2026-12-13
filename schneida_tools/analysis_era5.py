@@ -261,7 +261,7 @@ class Analysis(object):
         # Colorbar
         '''
         fig = plt.gcf()
-        '''
+        r'''
         gswp3_cbar = fig.colorbar(gswp3_quad_mesh,
                                     ax=axes[0:2], orientation='horizontal')
         gswp3_cbar.set_label('Temperature ($^{\circ}$ C)')
@@ -269,8 +269,8 @@ class Analysis(object):
         '''    
         era5_cbar = fig.colorbar(era5_quad_mesh,
                                     ax=ax, orientation='vertical')
-        era5_cbar.set_label('Temperature ($^{\circ}$ C)')
-        '''    
+        era5_cbar.set_label(r'Temperature ($^{\circ}$ C)')
+        r'''    
         
         diffs_cbar = fig.colorbar(diffs_quad_mesh,
                                   ax=axes[2], orientation='horizontal')
@@ -463,7 +463,7 @@ class Analysis(object):
                             #labels=np.arange(cm_per_year_min, cm_per_year_max+1, 20))
         #era5_cbar.set_ticks(np.arange(cm_per_year_min, cm_per_year_max, 5), minor=True)
         #era5_cbar.set_label('precipitation rate (cm w.eq. yr$^{-1}$)')
-        '''
+        r'''
         diffs_cbar = fig.colorbar(diffs_quad_mesh,
                             ax=axes[2], orientation='horizontal')
         diffs_cbar.set_label('Difference (cm H$_2$O yr$^{-1}$)')

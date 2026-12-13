@@ -100,7 +100,7 @@ class Analysis(object):
         fig = plt.gcf()
         merra2_cbar = fig.colorbar(merra2_quad_mesh,
                                     ax=ax, orientation='vertical')
-        merra2_cbar.set_label('Temperature ($^{\circ}$ C)')
+        merra2_cbar.set_label(r'Temperature ($^{\circ}$ C)')
 
         self.draw_elevation_contours(ax)
         self.merra2_mean_t_rootgrp = merra2_mean_t_rootgrp

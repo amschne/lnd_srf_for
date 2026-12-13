@@ -191,13 +191,13 @@ def run():
     # WFDE5
     ax.scatter(gris_results['wfde5'][0], gris_results['wfde5'][1],
                s=AREA_FACTOR*33,
-               c='black', marker='$\mathrm{WE5_G^*}$')
+               c='black', marker=r'$\mathrm{WE5_G^*}$')
     ax.scatter(gris_results['wfde5'][0], gris_results['wfde5'][1],
                c='#1b3d6d', s= 0.5*AREA_FACTOR*33, alpha=0.5,
                marker='o')
     ax.scatter(ais_results['wfde5'][0], ais_results['wfde5'][1],
                s=AREA_FACTOR *60,
-               c='black', marker='$\mathrm{WE5_A^{x}}$')
+               c='black', marker=r'$\mathrm{WE5_A^{x}}$')
     ax.scatter(ais_results['wfde5'][0], ais_results['wfde5'][1],
                c='#f7eb5f', s=0.5*AREA_FACTOR * 60, alpha=0.5,
                marker='o')
@@ -205,13 +205,13 @@ def run():
     # CRUNCEP7
     ax.scatter(gris_results['cruncep'][0], gris_results['cruncep'][1],
                s=AREA_FACTOR*33,
-               c='black', marker='$\mathrm{CN7_G^*}$')
+               c='black', marker=r'$\mathrm{CN7_G^*}$')
     ax.scatter(gris_results['cruncep'][0], gris_results['cruncep'][1],
                c='black', s= 0.5*AREA_FACTOR*33, alpha=0.5,
                marker='o')
     ax.scatter(ais_results['cruncep'][0], ais_results['cruncep'][1],
                s=AREA_FACTOR *60,
-               c='black', marker='$\mathrm{CN7_A^{x}}$')
+               c='black', marker=r'$\mathrm{CN7_A^{x}}$')
     ax.scatter(ais_results['cruncep'][0], ais_results['cruncep'][1],
                c='#f78d2d', s=0.5*AREA_FACTOR * 60, alpha=0.5,
                marker='o')
@@ -219,13 +219,13 @@ def run():
     # GSWP3
     ax.scatter(gris_results['gswp3'][0], gris_results['gswp3'][1],
                s=AREA_FACTOR * 33,
-               c='black', marker='$\mathrm{GP3_G^*}$')
+               c='black', marker=r'$\mathrm{GP3_G^*}$')
     ax.scatter(gris_results['gswp3'][0], gris_results['gswp3'][1],
                c='#555759', s=0.5*AREA_FACTOR * 33, alpha=0.5,
                marker='o')
     ax.scatter(ais_results['gswp3'][0], ais_results['gswp3'][1],
                s=AREA_FACTOR * 60,
-               c='black', marker='$\mathrm{GP3_A^{x}}$')
+               c='black', marker=r'$\mathrm{GP3_A^{x}}$')
     ax.scatter(ais_results['gswp3'][0], ais_results['gswp3'][1],
                c='#6aa2b8', s=0.5*AREA_FACTOR * 60, alpha=0.5,
                marker='o')
@@ -233,13 +233,13 @@ def run():
     # MERRA-2
     ax.scatter(gris_results['merra2'][0], gris_results['merra2'][1],
                c='black', s=AREA_FACTOR*34,
-               marker='$\mathrm{MR2_G^*}$')
+               marker=r'$\mathrm{MR2_G^*}$')
     ax.scatter(gris_results['merra2'][0], gris_results['merra2'][1],
                c='#7ab800', s=0.5*AREA_FACTOR*34, alpha=0.5,
                marker='o')
     ax.scatter(ais_results['merra2'][0], ais_results['merra2'][1],
                s=AREA_FACTOR*61,
-               c='black', marker='$\mathrm{MR2_A^{x}}$')
+               c='black', marker=r'$\mathrm{MR2_A^{x}}$')
     ax.scatter(ais_results['merra2'][0], ais_results['merra2'][1],
                c='#c6beb5', s=0.5*AREA_FACTOR*61, alpha=0.5,
                marker='o')
@@ -247,13 +247,13 @@ def run():
     # ERA5
     ax.scatter(gris_results['era5'][0], gris_results['era5'][1],
                c='black', s=AREA_FACTOR*33,
-               marker='$\mathrm{ER5_G^*}$')
+               marker=r'$\mathrm{ER5_G^*}$')
     ax.scatter(gris_results['era5'][0], gris_results['era5'][1],
                c='#0064a4', s=0.5*AREA_FACTOR*33, alpha=0.5,
                marker='o')
     ax.scatter(ais_results['era5'][0], ais_results['era5'][1],
                s=AREA_FACTOR*65,
-               c='black', marker='$\mathrm{ER5_A^{x}}$')
+               c='black', marker=r'$\mathrm{ER5_A^{x}}$')
     ax.scatter(ais_results['era5'][0], ais_results['era5'][1],
                c='#ffd200', s=0.5*AREA_FACTOR*65, alpha=0.5,
                marker='o')
