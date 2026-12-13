@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "lnd_srf_for (schneida_tools): software to analyze ice sheet climate"
+abstract: >-
+  Python tools to map Greenland and Antarctic ice sheet elevation and to
+  evaluate 1980-1990 reanalysis precipitation over the ice sheets against
+  SUMup shallow ice core accumulation measurements.
+authors:
+  - family-names: Schneider
+    given-names: Adam M.
+version: 1.0.0
+date-released: 2023-06-05
+repository-code: "https://github.com/amschne/lnd_srf_for"
+keywords:
+  - ice sheets
+  - precipitation
+  - reanalysis
+  - Greenland
+  - Antarctica
+preferred-citation:
+  type: article
+  title: "Use of Shallow Ice Core Measurements to Evaluate and Constrain 1980–1990 Global Reanalyses of Ice Sheet Precipitation Rates"
+  authors:
+    - family-names: Schneider
+      given-names: Adam
+    - family-names: Zender
+      given-names: Charles
+    - family-names: Loeb
+      given-names: Nicole
+    - family-names: Price
+      given-names: Stephen
+  journal: "Geophysical Research Letters"
+  volume: 50
+  year: 2023
+  doi: "10.1029/2023GL103943"
