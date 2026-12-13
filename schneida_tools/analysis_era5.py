@@ -165,7 +165,10 @@ class Analysis(object):
     def compare_temperature(
         self, cmap='cet_CET_C3_r', degc_min=-7, degc_max=37, *, elevation_levels=500
     ):
-        """
+        """Map mean ERA5 near-surface temperature with elevation contours.
+
+        Convert temperature to degrees Celsius. Space the contours at
+        ``elevation_levels`` meters.
         """
         '''
         # Get GSWP3 temporal mean temperature
