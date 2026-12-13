@@ -1,0 +1,42 @@
+name: import-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  import-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      MPLBACKEND: Agg
+    steps:
+      # Git LFS data (~1.5 GB) is not fetched, so tests/ is not run here.
+      - uses: actions/checkout@v4
+
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          environment-name: lnd_srf_for
+          cache-environment: true
+
+      - name: Install package
+        run: pip install .
+
+      - name: Byte-compile sources
+        run: python -m compileall -q schneida_tools tests
+
+      - name: Import package modules used by tests/
+        run: python -c "from schneida_tools import coordinate_space, gris_dem, ais_dem"
+
+      - name: Import the README analysis scripts
+        working-directory: schneida_tools
+        run: python -c "import verify_precip_era5, analysis_era5, taylor"
