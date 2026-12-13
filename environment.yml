@@ -11,4 +11,6 @@ dependencies:
   - gdal
   - ipdb
   - mpi4py
-prefix: /Users/aschneider/.conda/envs/lnd_srf_for
+  - netcdf4
+  - scipy
+  - pip
