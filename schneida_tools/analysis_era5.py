@@ -162,7 +162,9 @@ class Analysis(object):
         self.antarctica=antarctica
         self.args = get_args()
         
-    def compare_temperature(self, cmap='cet_CET_C3_r', degc_min=-7, degc_max=37):
+    def compare_temperature(
+        self, cmap='cet_CET_C3_r', degc_min=-7, degc_max=37, *, elevation_levels=500
+    ):
         """
         """
         '''
@@ -259,8 +261,7 @@ class Analysis(object):
                                              transform=ccrs.PlateCarree())
         
         '''
-        era5_cbar = fig.colorbar(era5_quad_mesh,
-                                    ax=ax, orientation='vertical')
+        era5_cbar = ax.figure.colorbar(era5_quad_mesh, ax=ax, orientation='vertical')
         era5_cbar.set_label(r'Temperature ($^{\circ}$ C)')
         self.draw_elevation_contours(ax, levels_interval=elevation_levels)
         #self.gswp3_mean_t_rootgrp = gswp3_mean_t_rootgrp

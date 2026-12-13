@@ -25,8 +25,9 @@ Ice Working Group (SUMup) dataset (Koenig & Montgomery, 2019).
 
 The manuscript scripts run from the source checkout with the required data
 files; they are not installed entry points. CI checks imports and rendering
-with packaged styles in a rolling Python 3.12 conda-forge environment, not
-reproduction of the historical analysis.
+with packaged styles in a rolling Python 3.12 conda-forge environment.
+`pytest -q tests/test_era5_plot.py` also checks the ERA5 temperature colorbar
+against an in-memory field. These checks do not reproduce the historical analysis.
 
 The Taylor diagram uses the scores saved for the manuscript. For new comparisons,
 recompute correlation and spread on identical paired observations with consistent

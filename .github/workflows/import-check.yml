@@ -51,3 +51,6 @@ jobs:
       - name: Import manuscript scripts from the source directory
         working-directory: schneida_tools
         run: python -c "import verify_precip_era5, analysis_era5, taylor"
+
+      - name: Run the data-free ERA5 plotting regression test
+        run: pytest -q tests/test_era5_plot.py
