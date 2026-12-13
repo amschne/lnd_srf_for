@@ -130,9 +130,9 @@ class Analysis(object):
         fig = plt.gcf()
         gswp3_cbar = fig.colorbar(gswp3_quad_mesh,
                                     ax=axes[0:], orientation='horizontal')
-        gswp3_cbar.set_label('Temperature ($^{\circ}$ C)')
+        gswp3_cbar.set_label(r'Temperature ($^{\circ}$ C)')
 
-        '''
+        r'''
         wfde5_cbar = fig.colorbar(wfde5_quad_mesh,
                                     ax=axes[1], orientation='horizontal')
         wfde5_cbar.set_label('Temperature ($^{\circ}$ C)')
@@ -348,7 +348,7 @@ class Analysis(object):
         gswp3_cbar = fig.colorbar(gswp3_quad_mesh,
                             ax=cbar_axes[0:], orientation='vertical')
         gswp3_cbar.set_label('mean precipitation rate (cm w.eq. yr$^{-1}$)')
-        '''
+        r'''
         wfde5_cbar = fig.colorbar(wfde5_quad_mesh,
                             ax=axes[1], orientation='horizontal')
        

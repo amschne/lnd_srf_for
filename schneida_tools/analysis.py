@@ -117,9 +117,9 @@ class Analysis(object):
         fig = plt.gcf()
         cruncep_cbar = fig.colorbar(cruncep_quad_mesh,
                                     ax=axes[0:2], orientation='horizontal')
-        cruncep_cbar.set_label('Temperature ($^{\circ}$ C)')
+        cruncep_cbar.set_label(r'Temperature ($^{\circ}$ C)')
 
-        '''
+        r'''
         wfde5_cbar = fig.colorbar(wfde5_quad_mesh,
                                     ax=axes[1], orientation='horizontal')
         wfde5_cbar.set_label('Temperature ($^{\circ}$ C)')
@@ -329,7 +329,7 @@ class Analysis(object):
                             ax=axes[1], orientation='horizontal')
         wfde5_cbar.set_label('Precipitation (cm H$_2$O yr$^{-1}$)')
         '''
-        '''
+        r'''
         diffs_cbar = fig.colorbar(diffs_quad_mesh,
                             ax=axes[2], orientation='horizontal')
         diffs_cbar.set_label('Difference (cm H$_2$O yr$^{-1}$)')

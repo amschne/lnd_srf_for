@@ -1,8 +1,8 @@
 name: lnd_srf_for
 channels:
   - conda-forge
-  - defaults
 dependencies:
+  - python=3.12
   - pytest
   - matplotlib
   - cartopy
@@ -11,4 +11,6 @@ dependencies:
   - gdal
   - ipdb
   - mpi4py
-prefix: /Users/aschneider/.conda/envs/lnd_srf_for
+  - netcdf4
+  - scipy
+  - pip

@@ -162,8 +162,13 @@ class Analysis(object):
         self.antarctica=antarctica
         self.args = get_args()
         
-    def compare_temperature(self, cmap='cet_CET_C3_r', degc_min=-7, degc_max=37):
-        """
+    def compare_temperature(
+        self, cmap='cet_CET_C3_r', degc_min=-7, degc_max=37, *, elevation_levels=500
+    ):
+        """Map mean ERA5 near-surface temperature with elevation contours.
+
+        Convert temperature to degrees Celsius. Space the contours at
+        ``elevation_levels`` meters.
         """
         '''
         # Get GSWP3 temporal mean temperature
@@ -258,28 +263,9 @@ class Analysis(object):
                                              vmin=-5, vmax=5,
                                              transform=ccrs.PlateCarree())
         
-        # Colorbar
         '''
-        fig = plt.gcf()
-        '''
-        gswp3_cbar = fig.colorbar(gswp3_quad_mesh,
-                                    ax=axes[0:2], orientation='horizontal')
-        gswp3_cbar.set_label('Temperature ($^{\circ}$ C)')
-
-        '''    
-        era5_cbar = fig.colorbar(era5_quad_mesh,
-                                    ax=ax, orientation='vertical')
-        era5_cbar.set_label('Temperature ($^{\circ}$ C)')
-        '''    
-        
-        diffs_cbar = fig.colorbar(diffs_quad_mesh,
-                                  ax=axes[2], orientation='horizontal')
-        diffs_cbar.set_label('Difference (K)')
-
-        rel_cbar = fig.colorbar(rel_diffs_quad_mesh,
-                                  ax=axes[3], orientation='horizontal')
-        rel_cbar.set_label(r'Difference ($\%$)')
-        '''
+        era5_cbar = ax.figure.colorbar(era5_quad_mesh, ax=ax, orientation='vertical')
+        era5_cbar.set_label(r'Temperature ($^{\circ}$ C)')
         self.draw_elevation_contours(ax, levels_interval=elevation_levels)
         #self.gswp3_mean_t_rootgrp = gswp3_mean_t_rootgrp
         
@@ -463,15 +449,6 @@ class Analysis(object):
                             #labels=np.arange(cm_per_year_min, cm_per_year_max+1, 20))
         #era5_cbar.set_ticks(np.arange(cm_per_year_min, cm_per_year_max, 5), minor=True)
         #era5_cbar.set_label('precipitation rate (cm w.eq. yr$^{-1}$)')
-        '''
-        diffs_cbar = fig.colorbar(diffs_quad_mesh,
-                            ax=axes[2], orientation='horizontal')
-        diffs_cbar.set_label('Difference (cm H$_2$O yr$^{-1}$)')
-
-        rel_cbar = fig.colorbar(rel_diffs_quad_mesh,
-                            ax=axes[3], orientation='horizontal')
-        rel_cbar.set_label(r'Difference ($\%$)')
-        '''
 
         self.draw_elevation_contours(ax, levels_interval=elevation_levels)
 

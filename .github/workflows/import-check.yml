@@ -1,0 +1,56 @@
+name: import-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  import-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      MPLBACKEND: Agg
+    steps:
+      # The manuscript workflows require Git LFS data and are not run here.
+      - uses: actions/checkout@v4
+
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: environment.yml
+          environment-name: lnd_srf_for
+          cache-environment: true
+
+      - name: Install package
+        run: pip install .
+
+      - name: Byte-compile sources
+        run: python -m compileall -q schneida_tools tests
+
+      - name: Smoke-test installed package and styles outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import matplotlib.pyplot as plt
+          from schneida_tools import ais_dem, coordinate_space, gris_dem
+
+          with plt.style.context("schneida_tools.agu_quarter"):
+              fig, ax = plt.subplots()
+              ax.plot([0, 1], [0, 1])
+              fig.canvas.draw()
+              plt.close(fig)
+          PY
+
+      - name: Import manuscript scripts from the source directory
+        working-directory: schneida_tools
+        run: python -c "import verify_precip_era5, analysis_era5, taylor"
+
+      - name: Run the data-free ERA5 plotting regression test
+        run: pytest -q tests/test_era5_plot.py
